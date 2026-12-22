@@ -37,6 +37,8 @@ jobs:
             target: s390x
           - runner: ubuntu-22.04
             target: ppc64le
+          - runner: ubuntu-22.04
+            target: riscv64
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
@@ -137,12 +139,6 @@ jobs:
     strategy:
       matrix:
         platform:
-          - runner: windows-large-runner
-            target: x64
-            python_arch: x64
-          - runner: windows-large-runner
-            target: x86
-            python_arch: x86
           - runner: windows-11-arm
             target: aarch64
             python_arch: arm64
@@ -189,6 +185,7 @@ jobs:
           path: dist
 
   macos:
+    if: false
     runs-on: ${{ matrix.platform.runner }}
     timeout-minutes: 10
     strategy:
